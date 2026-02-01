@@ -109,39 +109,8 @@
 - **家长付费转化率**: 目标10-15%
 - **单日平均刷题数**: 对比传统Homeschooling提升50%+
 
-## 技术架构建议
 
-### 数据模型概要
-
-```json
-{
-  "user_profile": {
-    "level": 23,
-    "exp": 12500,
-    "currencies": {
-      "gold": 4500,
-      "diamond": 120
-    },
-    "achievements": ["连续打卡7天", "社区Top10"],
-    "skill_tree": {
-      "math": 75,
-      "reading": 82
-    }
-  },
-  "parent_dashboard": {
-    "risk_alerts": [],
-    "custom_missions": [
-      {
-        "task": "完成20道几何题",
-        "reward_diamonds": 50,
-        "status": "pending"
-      }
-    ]
-  }
-}
-###
-
-#### 待解决问题
+### 待解决问题
 [ ] 游戏化与学习效率的平衡点在哪里？
 [ ] 如何避免"刷题机器"而忽视深度思考？
 [ ] 家长悬赏任务是否会破坏内在学习动机？
