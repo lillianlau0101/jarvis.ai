@@ -130,13 +130,6 @@
    - Phase 1: Core Gameplay
    - Phase 2: Economy
    - Phase 3: Social
-
-4. **补充Mermaid图表** (GitHub原生支持): 如果你需要更复杂的流程图，可以加入：
-
-```markdown
-### 用户旅程流程
-
-```mermaid
 graph LR
     A[孩子登录] --> B[接收每日任务]
     B --> C{是否组队?}
@@ -155,45 +148,4 @@ graph LR
 难度系数 = 1.0 (简单) ~ 3.0 (竞赛级)
 连胜加成 = 1 + 0.1 × n (n ≤ 7, 超过7按7计算)
 时间衰减 = max(0.5, 1 - 0.1 × t) (t=连续学习小时数，防止疲劳刷题)
-
-
-## 2. 防刷机制 (Anti-Farming)
-
-### 2.1 行为检测算法
-
-```python
-class AntiCheatEngine:
-    def detect_suspicious_pattern(self, user_events):
-        """
-        检测异常刷题行为
-        """
-        alerts = []
-        
-        # 检测1: 速度异常 (机器刷题)
-        avg_time_per_question = self.calculate_avg_time(user_events)
-        if avg_time_per_question < 5:  # 单题<5秒
-            alerts.append({
-                "type": "speed_hacking",
-                "confidence": 0.95,
-                "action": "captcha_challenge"
-            })
-        
-        # 检测2: 正确率异常 (外挂/代练)
-        accuracy = self.calculate_accuracy(user_events)
-        speed = self.calculate_speed(user_events)
-        if accuracy > 0.95 and speed > threshold:
-            alerts.append({
-                "type": "perfect_botting",
-                "action": "shadow_ban_review"
-            })
-            
-        # 检测3: 设备指纹异常 (多账号刷金)
-        devices = self.get_unique_devices(user_events)
-        if len(devices) > 3 in timedelta(hours=1):
-            alerts.append({
-                "type": "multi_accounting",
-                "action": "suspend_gold_earning"
-            })
-            
-        return alerts
 
